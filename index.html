@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Confirma Presença - Festa do Pedro 🚜</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #FFD54F 0%, #FFF3E0 100%);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    header {
+      background-color: #F57C00;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8em;
+    }
+
+    main {
+      max-width: 500px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .escavadeira {
+      font-size: 60px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .pergunta {
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #F57C00;
+      margin-bottom: 20px;
+    }
+
+    .botoes {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      background-color: #F57C00;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #FF9800;
+      transform: scale(1.05);
+    }
+
+    form {
+      display: none;
+      text-align: left;
+      margin-top: 25px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #444;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 2px solid #FFD54F;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+
+    .footer-text {
+      text-align: center;
+      color: #555;
+      margin-top: 20px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🎉 Festa do Pedro - Tema Escavadeira 🚜</h1>
+  </header>
+
+  <main>
+    <div class="escavadeira">🚧</div>
+    <p class="pergunta">Você confirma presença no aniversário de Pedro?</p>
+
+    <div class="botoes">
+      <button id="sim">Sim</button>
+      <button id="nao">Não</button>
+    </div>
+
+    <form id="formulario">
+      <label for="transporte">Como vai chegar?</label>
+      <select id="transporte" required>
+        <option value="">Selecione</option>
+        <option value="Carro">🚗 Carro</option>
+        <option value="Uber">🚘 Uber</option>
+        <option value="Transporte Público">🚌 Transporte Público</option>
+      </select>
+
+      <div id="dados-veiculo" style="display:none;">
+        <label>Placa do veículo:</label>
+        <input type="text" id="placa">
+
+        <label>Marca:</label>
+        <input type="text" id="marca">
+
+        <label>Cor:</label>
+        <input type="text" id="cor">
+
+        <label>Condutor:</label>
+        <input type="text" id="condutor">
+      </div>
+
+      <label>Nome da Criança:</label>
+      <input type="text" id="nome" required>
+
+      <label>Responsáveis:</label>
+      <input type="text" id="responsavel" required>
+
+      <button type="submit">Enviar via WhatsApp 💬</button>
+    </form>
+
+    <p class="footer-text">Pedro vai adorar te ver na festa! 🥳</p>
+  </main>
+
+  <script>
+    const simBtn = document.getElementById('sim');
+    const naoBtn = document.getElementById('nao');
+    const form = document.getElementById('formulario');
+    const transporteSelect = document.getElementById('transporte');
+    const dadosVeiculo = document.getElementById('dados-veiculo');
+
+    simBtn.addEventListener('click', () => {
+      form.style.display = 'block';
+      simBtn.style.display = 'none';
+      naoBtn.style.display = 'none';
+    });
+
+    naoBtn.addEventListener('click', () => {
+      alert('Que pena 😢 Esperamos você na próxima!');
+    });
+
+    transporteSelect.addEventListener('change', () => {
+      if (transporteSelect.value === 'Carro') {
+        dadosVeiculo.style.display = 'block';
+      } else {
+        dadosVeiculo.style.display = 'none';
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const transporte = transporteSelect.value;
+      const nome = document.getElementById("nome").value;
+      const responsavel = document.getElementById("responsavel").value;
+
+      let mensagem = `🎉 Confirmação de presença:%0A🚜 Nome da Criança: ${nome}%0A👨‍👩‍👧 Responsável(is): ${responsavel}%0A🚗 Transporte: ${transporte}`;
+
+      if (transporte === "Carro") {
+        const placa = document.getElementById("placa").value;
+        const marca = document.getElementById("marca").value;
+        const cor = document.getElementById("cor").value;
+        const condutor = document.getElementById("condutor").value;
+
+        mensagem += `%0A🪪 Placa: ${placa}%0A🏷️ Marca: ${marca}%0A🎨 Cor: ${cor}%0A👨‍✈️ Condutor: ${condutor}`;
+      }
+
+      const link = `https://wa.me/5571999756147?text=${mensagem}`;
+      window.open(link, "_blank");
+    });
+  </script>
+</body>
+</html>
